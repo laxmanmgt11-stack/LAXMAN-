@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepali Utility Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#103b70;color:white;padding:25px 18px}
+header h1{margin:0;font-size:25px}
+header p{color:#d5e6ff;margin-bottom:0}
+nav{background:white;padding:14px 18px;box-shadow:0 2px 8px #ddd}
+nav a{color:#1756a9;text-decoration:none;margin-right:15px;font-weight:bold}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.hero{text-align:center;padding:25px 10px}
+.hero h2{font-size:27px;color:#123e73}
+.search{width:100%;max-width:500px;padding:14px;border:1px solid #ccd7e6;border-radius:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #dce4ef;cursor:pointer;border:1px solid #e7edf5}
+.card:hover{transform:translateY(-3px);transition:.2s}
+.icon{font-size:30px}
+.card h3{color:#174b89}
+.card p{color:#667085;font-size:14px}
+.tool{display:none;background:white;padding:25px;border-radius:15px;margin-top:20px;box-shadow:0 3px 15px #dce4ef}
+input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd7e6;border-radius:9px;font-size:16px}
+button{background:#1762b5;color:white;padding:12px 20px;border:0;border-radius:9px;font-size:15px;cursor:pointer;margin:5px 0}
+button:hover{background:#104782}
+.result{background:#eaf3ff;padding:15px;border-radius:10px;margin-top:12px;font-weight:bold;color:#174b89}
+.back{background:#64748b}
+footer{text-align:center;background:#103b70;color:white;padding:25px;margin-top:40px}
+@media(max-width:500px){header h1{font-size:21px}.hero h2{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇳🇵 Nepali Utility Tools</h1>
+<p>नेपालका लागि उपयोगी डिजिटल टुलहरूको एउटै स्थान</p>
+</header>
+
+<nav>
+<a href="#" onclick="home()">Home</a>
+<a href="#tools">All Tools</a>
+<a href="#about">About Us</a>
+</nav>
+
+<div class="container">
+<div class="hero">
+<h2>Smart Tools for Everyone</h2>
+<p>आफूलाई चाहिएको टुल सजिलै प्रयोग गर्नुहोस्।</p>
+<input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+</div>
+
+<div class="grid" id="tools">
+<div class="card" data-name="age calculator उमेर">
+<div class="icon">🎂</div><h3>Age Calculator</h3>
+<p>आफ्नो उमेर वर्ष, महिना र दिनमा निकाल्नुहोस्।</p>
+<button onclick="openTool('age')">Use Tool</button>
+</div>
+<div class="card" data-name="bmi calculator weight height">
+<div class="icon">⚖️</div><h3>BMI Calculator</h3>
+<p>आफ्नो BMI र तौलको अवस्था थाहा पाउनुहोस्।</p>
+<button onclick="openTool('bmi')">Use Tool</button>
+</div>
+<div class="card" data-name="percentage calculator">
+<div class="icon">📊</div><h3>Percentage Calculator</h3>
+<p>प्रतिशत सजिलै हिसाब गर्नुहोस्।</p>
+<button onclick="openTool('percent')">Use Tool</button>
+</div>
+<div class="card" data-name="simple calculator">
+<div class="icon">🧮</div><h3>Simple Calculator</h3>
+<p>जोड, घटाउ, गुणन र भाग गर्नुहोस्।</p>
+<button onclick="openTool('calc')">Use Tool</button>
+</div>
+<div class="card" data-name="date difference">
+<div class="icon">📅</div><h3>Date Difference</h3>
+<p>दुई मितिबीचको दिन संख्या निकाल्नुहोस्।</p>
+<button onclick="openTool('date')">Use Tool</button>
+</div>
+<div class="card" data-name="unit converter">
+<div class="icon">📏</div><h3>Unit Converter</h3>
+<p>लम्बाइका एकाइहरू परिवर्तन गर्नुहोस्।</p>
+<button onclick="openTool('unit')">Use Tool</button>
+</div>
+</div>
+
+<div class="tool" id="age">
+<button class="back" onclick="home()">← Back</button>
+<h2>🎂 Age Calculator</h2>
+<label>जन्म मिति</label>
+<input type="date" id="birth">
+<button onclick="ageCalc()">Calculate Age</button>
+<div class="result" id="ageResult">यहाँ उमेर देखिनेछ।</div>
+</div>
+
+<div class="tool" id="bmi">
+<button class="back" onclick="home()">← Back</button>
+<h2>⚖️ BMI Calculator</h2>
+<label>तौल (KG)</label><input type="number" id="weight" placeholder="जस्तै 65">
+<label>उचाइ (CM)</label><input type="number" id="height" placeholder="जस्तै 163">
+<button onclick="bmiCalc()">Calculate BMI</button>
+<div class="result" id="bmiResult">यहाँ BMI देखिनेछ।</div>
+</div>
+
+<div class="tool" id="percent">
+<button class="back" onclick="home()">← Back</button>
+<h2>📊 Percentage Calculator</h2>
+<label>प्राप्त अंक</label><input type="number" id="marks">
+<label>पूर्णाङ्क</label><input type="number" id="total">
+<button onclick="percentCalc()">Calculate</button>
+<div class="result" id="percentResult">यहाँ नतिजा देखिनेछ।</div>
+</div>
+
+<div class="tool" id="calc">
+<button class="back" onclick="home()">← Back</button>
+<h2>🧮 Simple Calculator</h2>
+<input type="number" id="num1" placeholder="पहिलो संख्या">
+<select id="operator">
+<option value="+">जोड (+)</option>
+<option value="-">घटाउ (-)</option>
+<option value="*">गुणन (×)</option>
+<option value="/">भाग (÷)</option>
+</select>
+<input type="number" id="num2" placeholder="दोस्रो संख्या">
+<button onclick="calculate()">Calculate</button>
+<div class="result" id="calcResult">Result</div>
+</div>
+
+<div class="tool" id="date">
+<button class="back" onclick="home()">← Back</button>
+<h2>📅 Date Difference Calculator</h2>
+<label>पहिलो मिति</label><input type="date" id="date1">
+<label>दोस्रो मिति</label><input type="date" id="date2">
+<button onclick="dateCalc()">Calculate Days</button>
+<div class="result" id="dateResult">यहाँ दिन संख्या देखिनेछ।</div>
+</div>
+
+<div class="tool" id="unit">
+<button class="back" onclick="home()">← Back</button>
+<h2>📏 Length Unit Converter</h2>
+<input type="number" id="unitValue" placeholder="संख्या लेख्नुहोस्">
+<select id="unitFrom">
+<option value="m">Meter</option>
+<option value="km">Kilometer</option>
+<option value="cm">Centimeter</option>
+<option value="ft">Feet</option>
+<option value="inch">Inch</option>
+</select>
+<select id="unitTo">
+<option value="ft">Feet</option>
+<option value="m">Meter</option>
+<option value="km">Kilometer</option>
+<option value="cm">Centimeter</option>
+<option value="inch">Inch</option>
+</select>
+<button onclick="unitCalc()">Convert</button>
+<div class="result" id="unitResult">Result</div>
+</div>
+
+<section id="about" style="margin-top:40px">
+<h2>About Nepali Utility Tools</h2>
+<p>नेपालका प्रयोगकर्ताका लागि विभिन्न डिजिटल क्याल्कुलेटर तथा उपयोगी टुलहरू उपलब्ध गराउने हाम्रो उद्देश्य हो।</p>
+</section>
+</div>
+
+<footer>
+<h3>🇳🇵 Nepali Utility Tools</h3>
+<p>Useful Digital Tools for Everyone</p>
+<p>© 2026 Nepali Utility Tools. All Rights Reserved.</p>
+</footer>
+
+<script>
+function openTool(id){
+document.getElementById('tools').style.display='none';
+document.querySelector('.hero').style.display='none';
+document.querySelectorAll('.tool').forEach(x=>x.style.display='none');
+document.getElementById(id).style.display='block';
+window.scrollTo(0,0);
+}
+function home(){
+document.querySelectorAll('.tool').forEach(x=>x.style.display='none');
+document.getElementById('tools').style.display='grid';
+document.querySelector('.hero').style.display='block';
+window.scrollTo(0,0);
+}
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.dataset.name.toLowerCase().includes(q)?'block':'none';
+});
+}
+function ageCalc(){
+let b=new Date(document.getElementById('birth').value);
+let now=new Date();
+if(!document.getElementById('birth').value||b>now){
+ageResult.innerText='कृपया सही जन्म मिति छान्नुहोस्।';return;
+}
+let y=now.getFullYear()-b.getFullYear();
+let m=now.getMonth()-b.getMonth();
+let d=now.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+ageResult.innerText=`तपाईंको उमेर: ${y} वर्ष, ${m} महिना र ${d} दिन`;
+}
+function bmiCalc(){
+let w=+weight.value,h=+height.value/100;
+if(w<=0||h<=0){bmiResult.innerText='सही तौल र उचाइ लेख्नुहोस्।';return;}
+let b=w/(h*h);
+let status=b<18.5?'कम तौल':b<25?'सामान्य तौल':b<30?'अधिक तौल':'मोटोपना';
+bmiResult.innerText=`BMI: ${b.toFixed(2)} | अवस्था: ${status}`;
+}
+function percentCalc(){
+let a=+marks.value,t=+total.value;
+if(t<=0||a<0||a>t){percentResult.innerText='सही अंक र पूर्णाङ्क लेख्नुहोस्।';return;}
+percentResult.innerText=`प्रतिशत: ${(a/t*100).toFixed(2)}%`;
+}
+function calculate(){
+let a=+num1.value,b=+num2.value,o=operator.value;
+if(!num1.value||!num2.value||(o==='/'&&b===0)){
+calcResult.innerText='सही संख्या लेख्नुहोस्।';return;
+}
+let r=o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:a/b;
+calcResult.innerText='उत्तर: '+r;
+}
+function dateCalc(){
+let a=new Date(date1.value),b=new Date(date2.value);
+if(!date1.value||!date2.value){dateResult.innerText='दुवै मिति छान्नुहोस्।';return;}
+dateResult.innerText='जम्मा दिन: '+Math.abs(Math.round((b-a)/86400000))+' दिन';
+}
+function unitCalc(){
+let factors={m:1,km:1000,cm:.01,ft:.3048,inch:.0254};
+let v=unitValue.value;
+if(v===''||!Number.isFinite(+v)){unitResult.innerText='संख्या लेख्नुहोस्।';return;}
+let r=+v*factors[unitFrom.value]/factors[unitTo.value];
+unitResult.innerText='उत्तर: '+Number(r.toFixed(6))+' '+unitTo.value;
+}
+</script>
+</body>
+</html>
